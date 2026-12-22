@@ -34,7 +34,7 @@ pipeline {
                                         withSonarQubeEnv('SonarQube-Car') {
                                             bat """@echo off
 set "SONAR_TOKEN=%SONAR_AUTH_TOKEN%"
-set "SONAR_USER_HOME=%WORKSPACE%\\.sonar-cache\\car"
+set "SONAR_USER_HOME=%TEMP%\\tp32-sonar-car"
 "${mvn}\\bin\\mvn.cmd" clean verify sonar:sonar -Dsonar.projectKey=car -Dsonar.projectName=car -DskipTests
 """
                                         }
@@ -62,7 +62,7 @@ set "SONAR_USER_HOME=%WORKSPACE%\\.sonar-cache\\car"
                                         withSonarQubeEnv('SonarQube-Client') {
                                             bat """@echo off
 set "SONAR_TOKEN=%SONAR_AUTH_TOKEN%"
-set "SONAR_USER_HOME=%WORKSPACE%\\.sonar-cache\\client"
+set "SONAR_USER_HOME=%TEMP%\\tp32-sonar-client"
 "${mvn}\\bin\\mvn.cmd" clean verify sonar:sonar -Dsonar.projectKey=client -Dsonar.projectName=client -DskipTests
 """
                                         }
