@@ -5,6 +5,7 @@ import com.example.car.entities.Client;
 import com.example.car.models.CarResponse;
 import com.example.car.repositories.CarRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -18,7 +19,8 @@ public class CarService {
     private CarRepository carRepository;
     @Autowired
     private RestTemplate restTemplate;
-    private final String URL = "http://localhost:8888/SERVICE-CLIENT";
+    @Value("${client.gateway.url:http://localhost:8888/SERVICE-CLIENT}")
+    private String URL;
 
     public List<CarResponse> findAll() {
         List<Car> cars = carRepository.findAll();
@@ -56,3 +58,4 @@ public class CarService {
                 .build();
     }
 }
+

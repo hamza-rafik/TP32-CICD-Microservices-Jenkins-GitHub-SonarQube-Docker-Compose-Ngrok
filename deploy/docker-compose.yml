@@ -3,7 +3,8 @@ version: '3.8'
 services:
   # Service MySQL
   mysql:
-    image: mysql:latest
+    image: mysql:8.0
+    command: --innodb-buffer-pool-size=64M --performance-schema=OFF --max-connections=80
     container_name: mysql-container1
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
@@ -20,7 +21,7 @@ services:
 
   # Service Consul
   consul:
-    image: consul:1.15.4
+    image: hashicorp/consul:1.15.4
     container_name: consul-container
     ports:
       - "${CONSUL_PORT:-8500}:8500"
@@ -37,6 +38,7 @@ services:
     networks:
       - microservices-network
     environment:
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx192m
       SPRING_PROFILES_ACTIVE: docker
       EUREKA_INSTANCE_HOSTNAME: eureka-server
       EUREKA_CLIENT_REGISTER_WITH_EUREKA: 'false'
@@ -58,7 +60,8 @@ services:
     networks:
       - microservices-network
     environment:
-      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx192m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
       SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
 
@@ -80,9 +83,11 @@ services:
     networks:
       - microservices-network
     environment:
-      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx192m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
       SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
+      SERVER_PORT: 8088
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_CLIENT}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
@@ -105,9 +110,12 @@ services:
     networks:
       - microservices-network
     environment:
-      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx192m
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
       SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
+      SERVER_PORT: 8089
+      CLIENT_GATEWAY_URL: http://gateway-service:8888/SERVICE-CLIENT
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_CAR}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
@@ -128,3 +136,5 @@ services:
 networks:
   microservices-network:
     driver: bridge
+
+
