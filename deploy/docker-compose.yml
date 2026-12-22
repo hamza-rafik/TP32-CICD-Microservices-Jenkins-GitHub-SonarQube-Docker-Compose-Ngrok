@@ -14,7 +14,7 @@ services:
     networks:
       - microservices-network
     healthcheck:
-      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -61,7 +61,8 @@ services:
       - microservices-network
     environment:
       JAVA_TOOL_OPTIONS: -Xms64m -Xmx192m
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_APPLICATION_JSON: >-
+        {"eureka":{"client":{"serviceUrl":{"defaultZone":"http://eureka-server:8761/eureka/"}},"instance":{"preferIpAddress":true}}}
       SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
       SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
 
@@ -84,7 +85,8 @@ services:
       - microservices-network
     environment:
       JAVA_TOOL_OPTIONS: -Xms64m -Xmx192m
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_APPLICATION_JSON: >-
+        {"eureka":{"client":{"serviceUrl":{"defaultZone":"http://eureka-server:8761/eureka/"}},"instance":{"preferIpAddress":true}}}
       SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
       SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
       SERVER_PORT: 8088
@@ -111,7 +113,8 @@ services:
       - microservices-network
     environment:
       JAVA_TOOL_OPTIONS: -Xms64m -Xmx192m
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_APPLICATION_JSON: >-
+        {"eureka":{"client":{"serviceUrl":{"defaultZone":"http://eureka-server:8761/eureka/"}},"instance":{"preferIpAddress":true}}}
       SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
       SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
       SERVER_PORT: 8089
