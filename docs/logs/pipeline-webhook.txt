@@ -1,0 +1,1013 @@
+Started by GitHub push by hamza-rafik
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Tool Install)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Cloner le dépôt)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] echo
+Clonage du dépôt GitHub...
+[Pipeline] git
+The recommended git tool is: NONE
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url https://github.com/hamza-rafik/TP32-CICD-Microservices-Jenkins-GitHub-SonarQube-Docker-Compose-Ngrok.git # timeout=10
+Fetching upstream changes from https://github.com/hamza-rafik/TP32-CICD-Microservices-Jenkins-GitHub-SonarQube-Docker-Compose-Ngrok.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.56.1.windows.2'
+ > git.exe fetch --tags --force --progress -- https://github.com/hamza-rafik/TP32-CICD-Microservices-Jenkins-GitHub-SonarQube-Docker-Compose-Ngrok.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 40e14ef93e0db678c4f79515ab3319463e488984 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 40e14ef93e0db678c4f79515ab3319463e488984 # timeout=10
+ > git.exe branch -a -v --no-abbrev # timeout=10
+ > git.exe branch -D main # timeout=10
+ > git.exe checkout -b main 40e14ef93e0db678c4f79515ab3319463e488984 # timeout=10
+Commit message: "test: declenchement webhook depuis le README"
+ > git.exe rev-list --no-walk 9768417df6d23a7f416af4037bc448ff96112abf # timeout=10
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build and SonarQube Analysis)
+[Pipeline] parallel
+[Pipeline] { (Branch: Car Service)
+[Pipeline] { (Branch: Client Service)
+[Pipeline] { (Branch: Gateway Service)
+[Pipeline] { (Branch: Eureka Server)
+[Pipeline] stage
+[Pipeline] { (Car Service)
+[Pipeline] stage
+[Pipeline] { (Client Service)
+[Pipeline] stage
+[Pipeline] { (Gateway Service)
+[Pipeline] stage
+[Pipeline] { (Eureka Server)
+[Pipeline] tool
+[Pipeline] tool
+[Pipeline] tool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] envVarsForTool
+[Pipeline] envVarsForTool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Build Car Service)
+[Pipeline] stage
+[Pipeline] { (Build Client Service)
+[Pipeline] dir
+Running in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway
+[Pipeline] {
+[Pipeline] dir
+Running in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka
+[Pipeline] {
+[Pipeline] echo
+Compilation et génération du service Gateway...
+[Pipeline] bat
+[Pipeline] echo
+Compilation et génération du serveur Eureka...
+[Pipeline] bat
+[Pipeline] tool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway>mvn clean install -DskipTests 
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka>mvn clean install -DskipTests 
+[Pipeline] {
+[Pipeline] dir
+Running in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car
+[Pipeline] {
+[Pipeline] echo
+Compilation et génération du service Client...
+[Pipeline] bat
+[Pipeline] echo
+Compilation et génération du service Car...
+[Pipeline] bat
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car>mvn clean install -DskipTests 
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client>mvn clean install -DskipTests 
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.fateway:gateway >-------------------------
+[INFO] Building gateway 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] ----------------------< com.server:servereureka >-----------------------
+[INFO] Building server_eureka 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.example:client:jar:0.0.1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.springframework.boot:spring-boot-devtools:jar -> duplicate declaration of version (?) @ line 52, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -------------------------< com.example:client >-------------------------
+[INFO] Building client 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --------------------------< com.example:car >---------------------------
+[INFO] Building car 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ gateway ---
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ servereureka ---
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ client ---
+[INFO] Deleting C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway\target
+[INFO] Deleting C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target
+[INFO] Deleting C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gateway ---
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ car ---
+[INFO] Deleting C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ servereureka ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ car ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ client ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ gateway ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ servereureka ---
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ car ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ client ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 7 source files with javac [debug release 17] to target\classes
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 5 source files with javac [debug release 17] to target\classes
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ servereureka ---
+[INFO] skip non existing resourceDirectory C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ servereureka ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gateway ---
+[INFO] skip non existing resourceDirectory C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ gateway ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ gateway ---
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ servereureka ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ gateway ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ servereureka ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ car ---
+[INFO] skip non existing resourceDirectory C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ car ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ client ---
+[INFO] skip non existing resourceDirectory C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ client ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] Building jar: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway\target\gateway-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.0:repackage (repackage) @ gateway ---
+[INFO] Building jar: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka\target\servereureka-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.0:repackage (repackage) @ servereureka ---
+[INFO] Replacing main artifact C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway\target\gateway-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway\target\gateway-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- install:3.1.1:install (default-install) @ gateway ---
+[INFO] Replacing main artifact C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka\target\servereureka-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka\target\servereureka-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- install:3.1.1:install (default-install) @ servereureka ---
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway\pom.xml to C:\Users\bee-n\.m2\repository\com\fateway\gateway\0.0.1-SNAPSHOT\gateway-0.0.1-SNAPSHOT.pom
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\gateway\target\gateway-0.0.1-SNAPSHOT.jar to C:\Users\bee-n\.m2\repository\com\fateway\gateway\0.0.1-SNAPSHOT\gateway-0.0.1-SNAPSHOT.jar
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka\pom.xml to C:\Users\bee-n\.m2\repository\com\server\servereureka\0.0.1-SNAPSHOT\servereureka-0.0.1-SNAPSHOT.pom
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\server_eureka\target\servereureka-0.0.1-SNAPSHOT.jar to C:\Users\bee-n\.m2\repository\com\server\servereureka\0.0.1-SNAPSHOT\servereureka-0.0.1-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:02 min
+[INFO] Finished at: 2026-12-23T22:29:59Z
+[INFO] ------------------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:02 min
+[INFO] Finished at: 2026-12-23T22:29:59Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ car ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ car ---
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ client ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ client ---
+[INFO] Building jar: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\car-0.0.1-SNAPSHOT.jar
+[INFO] Building jar: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\client-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.0:repackage (repackage) @ client ---
+[INFO] 
+[INFO] --- spring-boot:3.2.0:repackage (repackage) @ car ---
+[INFO] Replacing main artifact C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\car-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\car-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- install:3.1.1:install (default-install) @ car ---
+[INFO] Replacing main artifact C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\client-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\client-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- install:3.1.1:install (default-install) @ client ---
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\pom.xml to C:\Users\bee-n\.m2\repository\com\example\car\0.0.1-SNAPSHOT\car-0.0.1-SNAPSHOT.pom
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\car-0.0.1-SNAPSHOT.jar to C:\Users\bee-n\.m2\repository\com\example\car\0.0.1-SNAPSHOT\car-0.0.1-SNAPSHOT.jar
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\pom.xml to C:\Users\bee-n\.m2\repository\com\example\client\0.0.1-SNAPSHOT\client-0.0.1-SNAPSHOT.pom
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\client-0.0.1-SNAPSHOT.jar to C:\Users\bee-n\.m2\repository\com\example\client\0.0.1-SNAPSHOT\client-0.0.1-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:10 min
+[INFO] Finished at: 2026-12-23T22:30:09Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:11 min
+[INFO] Finished at: 2026-12-23T22:30:09Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis Car Service)
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis Client Service)
+[Pipeline] tool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car
+[Pipeline] {
+[Pipeline] dir
+Running in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client
+[Pipeline] {
+[Pipeline] script
+[Pipeline] {
+[Pipeline] script
+[Pipeline] {
+[Pipeline] tool
+[Pipeline] tool
+[Pipeline] withSonarQubeEnv
+[Pipeline] withSonarQubeEnv
+Injection des variables d'environnement SonarQube en utilisant la configuration: SonarQube-Car
+Injection des variables d'environnement SonarQube en utilisant la configuration: SonarQube-Client
+[Pipeline] {
+[Pipeline] {
+[Pipeline] bat
+[Pipeline] bat
+[INFO] Scanning for projects...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.example:car >---------------------------
+[INFO] Building car 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.example:client:jar:0.0.1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.springframework.boot:spring-boot-devtools:jar -> duplicate declaration of version (?) @ line 52, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -------------------------< com.example:client >-------------------------
+[INFO] Building client 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ client ---
+[INFO] Deleting C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ client ---
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ car ---
+[INFO] Deleting C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ car ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ car ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ client ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 7 source files with javac [debug release 17] to target\classes
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 5 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ car ---
+[INFO] skip non existing resourceDirectory C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ car ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ client ---
+[INFO] skip non existing resourceDirectory C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ client ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ car ---
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ client ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ car ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ client ---
+[INFO] Building jar: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\client-0.0.1-SNAPSHOT.jar
+[INFO] Building jar: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\car-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.0:repackage (repackage) @ client ---
+[INFO] 
+[INFO] --- spring-boot:3.2.0:repackage (repackage) @ car ---
+[INFO] Replacing main artifact C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\client-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\client-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] -------------------------< com.example:client >-------------------------
+[INFO] Building client 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] Replacing main artifact C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\car-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\car-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --------------------------< com.example:car >---------------------------
+[INFO] Building car 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.9.0.7382:sonar (default-cli) @ client ---
+[INFO] 
+[INFO] --- sonar:5.9.0.7382:sonar (default-cli) @ car ---
+[INFO] Java 17.0.21.1 Eclipse Adoptium (64-bit)
+[INFO] Windows 11 10.0 (amd64)
+[INFO] MAVEN_OPTS=-Xmx384m
+[INFO] Java 17.0.21.1 Eclipse Adoptium (64-bit)
+[INFO] Windows 11 10.0 (amd64)
+[INFO] MAVEN_OPTS=-Xmx384m
+[INFO] Communicating with SonarQube Community Build 26.12.0.136340
+[INFO] JRE provisioning: os[windows], arch[amd64]
+[INFO] Communicating with SonarQube Community Build 26.12.0.136340
+[INFO] JRE provisioning: os[windows], arch[amd64]
+[INFO] SONAR_SCANNER_JAVA_OPTS=-Xmx384m
+[INFO] SONAR_SCANNER_JAVA_OPTS=-Xmx384m
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.13.1 Eclipse Adoptium (64-bit)
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.13.1 Eclipse Adoptium (64-bit)
+[INFO] Load global settings
+[INFO] Load global settings
+[INFO] Load global settings (done) | time=784ms
+[INFO] Server id: 1ACAD261-AaKfMIZnTVLZnVWjYa80
+[INFO] Found an active CI vendor: 'Jenkins'
+[INFO] Load global settings (done) | time=789ms
+[INFO] Server id: 1ACAD261-AaKfMIZnTVLZnVWjYa80
+[INFO] Found an active CI vendor: 'Jenkins'
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=147ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=30ms
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=138ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=29ms
+[INFO] Load project settings for component key: 'client'
+[INFO] Load project settings for component key: 'car'
+[INFO] Load project settings for component key: 'car' (done) | time=382ms
+[INFO] Load project settings for component key: 'client' (done) | time=379ms
+[INFO] Process project properties
+[INFO] Process project properties
+[INFO] Process project properties (done) | time=1398ms
+[INFO] Project key: client
+[INFO] Base dir: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client
+[INFO] Working dir: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\sonar
+[INFO] Process project properties (done) | time=1384ms
+[INFO] Project key: car
+[INFO] Base dir: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car
+[INFO] Working dir: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\sonar
+[INFO] Load quality profiles
+[INFO] Load quality profiles
+[INFO] Load quality profiles (done) | time=758ms
+[INFO] Load quality profiles (done) | time=741ms
+[INFO] Load active rules
+[INFO] Load active rules
+[INFO] Load active rules (done) | time=1630ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (820 bytes) | time=95ms
+[INFO] Load active rules (done) | time=1609ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (997 bytes) | time=114ms
+[INFO] Preprocessing files...
+[INFO] Preprocessing files...
+[INFO] 2 languages detected in 7 preprocessed files (done) | time=338ms
+[INFO] 0 files ignored because of scm ignore settings
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=136ms
+[INFO] 2 languages detected in 9 preprocessed files (done) | time=420ms
+[INFO] 0 files ignored because of scm ignore settings
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=379ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=404ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=440ms
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO] 9 files indexed (done) | time=46ms
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module car
+[INFO] 7 files indexed (done) | time=61ms
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module client
+[INFO] Load metrics repository
+[INFO] Load metrics repository
+[INFO] Load metrics repository (done) | time=302ms
+[INFO] Load metrics repository (done) | time=327ms
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=11ms
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 17, preview features enabled (sonar.java.enablePreview): false
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=6ms
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 17, preview features enabled (sonar.java.enablePreview): false
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 5 Main java source files with batch size 20 KB.
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 7 Main java source files with batch size 20 KB.
+[INFO] Starting batch processing.
+[INFO] Starting batch processing.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 5 files.
+[WARNING] Unresolved imports/types have been detected during analysis. Enable DEBUG mode to see them.
+[WARNING] Use of preview features have been detected during analysis. Enable DEBUG mode to see them.
+[INFO] Using ECJ batch to parse 1 Test java source files with batch size 20 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 1 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=6029ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO] No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=31ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=13ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] There are no files to be analyzed for the Java language
+[INFO] Sensor Java Config Sensor [iac] (done) | time=4ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] There are no files to be analyzed for the Docker language
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=63ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\client\target\surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=30ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=543ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 7 files.
+[INFO] Using ECJ batch to parse 1 Test java source files with batch size 20 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 1 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=6605ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO] No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=8ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] There are no files to be analyzed for the Java language
+[INFO] Sensor Java Config Sensor [iac] (done) | time=0ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] There are no files to be analyzed for the Docker language
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=25ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\car\target\surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=9ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=901ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] Available processors: 12
+[INFO] Using 12 threads for analysis.
+[INFO] Available processors: 12
+[INFO] Using 12 threads for analysis.
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Using Git CLI to retrieve dirty files
+[INFO] Using Git CLI to retrieve dirty files
+[WARNING] Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+[INFO] Starting the text and secrets analysis
+[INFO] 7 source files to be analyzed for the text and secrets analysis
+[WARNING] Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+[INFO] Starting the text and secrets analysis
+[INFO] 9 source files to be analyzed for the text and secrets analysis
+[INFO] 7/7 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=8876ms
+[INFO] ------------- Run sensors on project
+[INFO] 9/9 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=8106ms
+[INFO] ------------- Run sensors on project
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=1ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=12ms
+[INFO] Sensor Java SpringContextModelSensor [java]
+[INFO] Sensor Java SpringContextModelSensor [java] (done) | time=99ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=55ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=69ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] Sensor JavaProjectSensor [java] (done) | time=6ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=15ms
+[INFO] Sensor Java SpringContextModelSensor [java]
+[INFO] Sensor Java SpringContextModelSensor [java] (done) | time=138ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=71ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=77ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] CPD Executor 2 files had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 3 files
+[INFO] CPD Executor CPD calculation finished (done) | time=32ms
+[INFO] SCM revision ID '40e14ef93e0db678c4f79515ab3319463e488984'
+[INFO] Sensor JavaProjectSensor [java] (done) | time=4ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] CPD Executor 2 files had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 5 files
+[INFO] CPD Executor CPD calculation finished (done) | time=36ms
+[INFO] SCM revision ID '40e14ef93e0db678c4f79515ab3319463e488984'
+[INFO] Analysis report generated in 300ms, dir size=167.9 kB
+[INFO] Analysis report generated in 340ms, dir size=171.4 kB
+[INFO] Analysis report compressed in 174ms, zip size=34.7 kB
+[INFO] Analysis report compressed in 159ms, zip size=30.8 kB
+[INFO] Analysis report uploaded in 645ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9999/dashboard?id=car
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://localhost:9999/api/ce/task?id=2eaa998d-4a9a-4e72-b77b-e3aa810da3ec
+[INFO] Analysis total time: 36.590 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Analysis report uploaded in 778ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9999/dashboard?id=client
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://localhost:9999/api/ce/task?id=f095fbe1-7517-47b4-9541-f6f8380ea36f
+[INFO] Analysis total time: 36.583 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:36 min
+[INFO] Finished at: 2026-12-23T22:32:01Z
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:36 min
+[INFO] Finished at: 2026-12-23T22:32:01Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withSonarQubeEnv
+[Pipeline] // withSonarQubeEnv
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Docker Compose)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\deploy
+[Pipeline] {
+[Pipeline] echo
+Création et déploiement des conteneurs Docker...
+[Pipeline] withCredentials
+Masking supported pattern matches of %DEPLOY_ENV%
+[Pipeline] {
+[Pipeline] bat
+[Pipeline] bat
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-CICD-Microservices\deploy>docker compose -p tp32 up -d --build 
+time="2026-12-23T22:32:06Z" level=warning msg="C:\\Users\\bee-n\\Documents\\Codex\\2026-12-22\\3afak-3nndi-wahed-lab-bit-ngado\\work\\jenkins-home\\workspace\\TP32-CICD-Microservices\\deploy\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.82kB 0.0s done
+#1 DONE 0.0s
+
+#2 [client-service internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 147B 0.1s done
+#2 DONE 0.3s
+
+#3 [eureka-server internal] load build definition from Dockerfile
+#3 transferring dockerfile: 147B 0.1s done
+#3 DONE 0.3s
+
+#4 [gateway-service internal] load build definition from Dockerfile
+#4 transferring dockerfile: 147B 0.1s done
+#4 DONE 0.3s
+
+#5 [voiture-service internal] load build definition from Dockerfile
+#5 transferring dockerfile: 147B 0.1s done
+#5 DONE 0.4s
+
+#6 [voiture-service internal] load metadata for docker.io/library/eclipse-temurin:17-jre
+#6 DONE 0.4s
+
+#7 [gateway-service internal] load .dockerignore
+#7 transferring context: 0.1s
+#7 transferring context: 2B 0.1s done
+#7 DONE 0.8s
+
+#8 [eureka-server internal] load .dockerignore
+#8 transferring context: 2B 0.0s done
+#8 DONE 0.8s
+
+#9 [voiture-service internal] load .dockerignore
+#9 transferring context: 2B 0.0s done
+#9 DONE 0.2s
+
+#10 [client-service internal] load .dockerignore
+#10 transferring context: 2B 0.1s done
+#10 DONE 0.8s
+
+#11 [gateway-service internal] load build context
+#11 DONE 0.0s
+
+#12 [voiture-service internal] load build context
+#12 DONE 0.0s
+
+#13 [client-service internal] load build context
+#13 DONE 0.0s
+
+#14 [client-service 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:5c37b05de9a9177596fcd28dd6ab5d6e68ae5fa5e7f19b0f31b3d3dec9839c6c
+#14 resolve docker.io/library/eclipse-temurin:17-jre@sha256:5c37b05de9a9177596fcd28dd6ab5d6e68ae5fa5e7f19b0f31b3d3dec9839c6c
+#14 resolve docker.io/library/eclipse-temurin:17-jre@sha256:5c37b05de9a9177596fcd28dd6ab5d6e68ae5fa5e7f19b0f31b3d3dec9839c6c 0.1s done
+#14 DONE 0.2s
+
+#11 [gateway-service internal] load build context
+#11 transferring context: 5.44MB 4.7s
+#11 ...
+
+#12 [voiture-service internal] load build context
+#12 ...
+
+#11 [gateway-service internal] load build context
+#11 transferring context: 24.02MB 9.7s
+#11 ...
+
+#15 [eureka-server internal] load build context
+#15 ...
+
+#13 [client-service internal] load build context
+#13 ...
+
+#15 [eureka-server internal] load build context
+#15 transferring context: 42.12MB 14.8s
+#15 ...
+
+#12 [voiture-service internal] load build context
+#12 ...
+
+#15 [eureka-server internal] load build context
+#15 ...
+
+#11 [gateway-service internal] load build context
+#11 transferring context: 47.52MB 17.2s done
+#11 DONE 17.3s
+
+#15 [eureka-server internal] load build context
+#15 ...
+
+#16 [client-service 2/3] WORKDIR /app
+#16 CACHED
+
+#15 [eureka-server internal] load build context
+#15 transferring context: 54.54MB 18.1s done
+#15 DONE 18.2s
+
+#12 [voiture-service internal] load build context
+#12 ...
+
+#13 [client-service internal] load build context
+#13 ...
+
+#12 [voiture-service internal] load build context
+#12 ...
+
+#17 [gateway-service 3/3] COPY target/*.jar app.jar
+#17 DONE 4.8s
+
+#18 [eureka-server 3/3] COPY target/*.jar app.jar
+#18 DONE 4.3s
+
+#12 [voiture-service internal] load build context
+#12 transferring context: 70.89MB 23.8s
+#12 transferring context: 72.29MB 24.2s done
+#12 DONE 24.3s
+
+#19 [voiture-service 3/3] COPY target/*.jar app.jar
+#19 ...
+
+#13 [client-service internal] load build context
+#13 transferring context: 77.41MB 26.3s done
+#13 DONE 26.4s
+
+#20 [client-service 3/3] COPY target/*.jar app.jar
+#20 ...
+
+#19 [voiture-service 3/3] COPY target/*.jar app.jar
+#19 DONE 3.4s
+
+#21 [eureka-server] exporting to image
+#21 exporting layers
+#21 ...
+
+#22 [voiture-service] exporting to image
+#22 exporting layers
+#22 ...
+
+#20 [client-service 3/3] COPY target/*.jar app.jar
+#20 DONE 2.8s
+
+#23 [client-service] exporting to image
+#23 ...
+
+#24 [gateway-service] exporting to image
+#24 exporting layers 8.1s done
+#24 exporting manifest sha256:1521e54688d1a18929d35e3a3a951a487aea1b3f79349e6de54d98567e4e25e5 0.0s done
+#24 exporting config sha256:3ac93e22ee0f2042e6b66209072d7c2923e1ebcaabb0a8e2ead75d486a64d04c 0.1s done
+#24 exporting attestation manifest sha256:42c9f49d1a8743a42f3878420a92488014d1e8404ec2b58009c223ebae49b514 0.1s done
+#24 exporting manifest list sha256:234162ddc483d7233934d7c1245e3694eeb5d6c2d65d1e419f41387c55af2974 0.1s done
+#24 naming to docker.io/library/tp32-gateway-service:latest 0.0s done
+#24 unpacking to docker.io/library/tp32-gateway-service:latest 1.2s done
+#24 ...
+
+#21 [eureka-server] exporting to image
+#21 exporting layers 8.3s done
+#21 exporting manifest sha256:124b60314de10d4ad5594dd394609e364d01074fb0d984526a85dfe4e4504f1f 0.0s done
+#21 exporting config sha256:5998853ce8ae8204a1677cc5a015ec36ff7e22c71fad0e24770497833b3236c7 0.1s done
+#21 exporting attestation manifest sha256:de9242bda56104d7335e711d917997c7a3fd1df8f958a96e923716ad90ae8392 0.1s done
+#21 exporting manifest list sha256:2045210397f4e9aa7a81d1ecd1c14c6805aa2fb50c76b0367eb3afb4003b4fbe 0.0s done
+#21 naming to docker.io/library/tp32-eureka-server:latest done
+#21 unpacking to docker.io/library/tp32-eureka-server:latest 1.2s done
+#21 DONE 10.0s
+
+#24 [gateway-service] exporting to image
+#24 DONE 10.0s
+
+#22 [voiture-service] exporting to image
+#22 ...
+
+#25 [eureka-server] resolving provenance for metadata file
+#25 DONE 0.1s
+
+#26 [gateway-service] resolving provenance for metadata file
+#26 DONE 0.1s
+
+#22 [voiture-service] exporting to image
+#22 exporting layers 6.0s done
+#22 exporting manifest sha256:b73e262a9b3010fdc053aa7e55f0c00ca964d31a62524081a187067baad2d349 0.0s done
+#22 exporting config sha256:de725db771dee476c0fec468eec5a55d1f21c22be8b84924a9bc0953c583b8fd 0.0s done
+#22 exporting attestation manifest sha256:6699be0c0ebb517a158be126ad8412f496c7dcca47e6b96610866833e2851352 0.1s done
+#22 exporting manifest list sha256:5caab40804024ac1b01615156976126a250caa51bff761456c85c2b7bc827db4
+#22 exporting manifest list sha256:5caab40804024ac1b01615156976126a250caa51bff761456c85c2b7bc827db4 0.0s done
+#22 naming to docker.io/library/tp32-voiture-service:latest done
+#22 unpacking to docker.io/library/tp32-voiture-service:latest
+#22 unpacking to docker.io/library/tp32-voiture-service:latest 0.7s done
+#22 DONE 7.0s
+
+#23 [client-service] exporting to image
+#23 exporting layers 5.6s done
+#23 exporting manifest sha256:57dbad1e964298e0cc2256636f3bfcf92fce4605a5cbbeb477702695dc44c09c 0.0s done
+#23 exporting config sha256:60be794f3533448d7b076d9c50d120519d84f36a07b803ec2bd00b57dea858f8 0.0s done
+#23 exporting attestation manifest sha256:cf055f02dc0aadedc4e5c3682f90809d21f707a79fd4a69e82ffb93ebd8b49a2 0.1s done
+#23 exporting manifest list sha256:a9360f262509cdaaf2fa74cba7759a4aa03ad49aad64298ffc74f539e3027914 0.0s done
+#23 naming to docker.io/library/tp32-client-service:latest done
+#23 unpacking to docker.io/library/tp32-client-service:latest
+#23 ...
+
+#27 [voiture-service] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#23 [client-service] exporting to image
+#23 unpacking to docker.io/library/tp32-client-service:latest 1.2s done
+#23 DONE 7.0s
+
+#28 [client-service] resolving provenance for metadata file
+#28 DONE 0.0s
+ tp32-eureka-server  Built
+ tp32-gateway-service  Built
+ tp32-voiture-service  Built
+ tp32-client-service  Built
+ Container consul-container  Running
+ Container phpmyadmin-container  Running
+ Container mysql-container1  Running
+ Container eureka-server  Recreate
+ Container eureka-server  Recreated
+ Container tp32-gateway-service-1  Recreate
+ Container tp32-gateway-service-1  Recreated
+ Container tp32-voiture-service-1  Recreate
+ Container tp32-client-service-1  Recreate
+ Container tp32-voiture-service-1  Recreated
+ Container tp32-client-service-1  Recreated
+ Container eureka-server  Starting
+ Container eureka-server  Started
+ Container mysql-container1  Waiting
+ Container mysql-container1  Healthy
+ Container tp32-gateway-service-1  Starting
+ Container tp32-gateway-service-1  Started
+ Container mysql-container1  Waiting
+ Container mysql-container1  Waiting
+ Container mysql-container1  Healthy
+ Container tp32-voiture-service-1  Starting
+ Container mysql-container1  Healthy
+ Container tp32-client-service-1  Starting
+ Container tp32-client-service-1  Started
+ Container tp32-voiture-service-1  Started
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

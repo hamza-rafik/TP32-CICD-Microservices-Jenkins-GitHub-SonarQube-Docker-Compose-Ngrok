@@ -1,0 +1,42 @@
+[
+  {
+    "url": "http://localhost:8088/actuator/health",
+    "status": 200,
+    "body": "{\"status\":\"UP\"}"
+  },
+  {
+    "url": "http://localhost:8088/api/client",
+    "status": 200,
+    "body": "[{\"id\":1,\"nom\":\"Amine SAFI\",\"age\":23.0},{\"id\":2,\"nom\":\"Amal ALAOUI\",\"age\":22.0},{\"id\":3,\"nom\":\"Samir RAMI\",\"age\":22.0}]"
+  },
+  {
+    "url": "http://localhost:8089/api/car",
+    "status": 200,
+    "body": "[]"
+  },
+  {
+    "url": "http://localhost:8888/SERVICE-CLIENT/api/client",
+    "status": 200,
+    "body": "[{\"id\":1,\"nom\":\"Amine SAFI\",\"age\":23.0},{\"id\":2,\"nom\":\"Amal ALAOUI\",\"age\":22.0},{\"id\":3,\"nom\":\"Samir RAMI\",\"age\":22.0}]"
+  },
+  {
+    "url": "http://localhost:8888/SERVICE-CAR/api/car",
+    "status": 200,
+    "body": "[]"
+  },
+  {
+    "url": "http://localhost:8761/eureka/apps",
+    "status": 200,
+    "body": "{\"applications\":{\"versions__delta\":\"1\",\"apps__hashcode\":\"UP_3_\",\"application\":[{\"name\":\"GATEWAY\",\"instance\":[{\"instanceId\":\"2cb0bc6e2017:GATEWAY:8888\",\"hostName\":\"172.20.0.6\",\"app\":\"GATEWAY\",\"ipAddr\":\"172.20.0.6\",\"status\":\"UP\",\"overriddenStatus\":\"UNKNOWN\",\"port\":{\"$\":8888,\"@enabled\":\"true\"},\"securePort\":{\"$\":443,\"@enabled\":\"false\"},\"countryId\":1,\"dataCenterInfo\":{\"@class\":\"com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo\",\"name\":\"MyOwn\"},\"leaseInfo\":{\"renewalIntervalInSecs\":30,\"durationInSecs\":90,\"registrationTimestamp\":1797969299094,\"lastRenewalTimestamp\":1797969416764,\"evictionTimestamp\":0,\"serviceUpTimestamp\":1797969297226},\"metadata\":{\"management.port\":\"8888\"},\"homePageUrl\":\"http://172.20.0.6:8888/\",\"statusPageUrl\":\"http://172.20.0.6:8888/actuator/info\",\"healthCheckUrl\":\"http://172.20.0.6:8888/actuator/health\",\"vipAddress\":\"GATEWAY\",\"secureVipAddress\":\"GATEWAY\",\"isCoordinatingDiscoveryServer\":\"false\",\"lastUpdatedTimestamp\":\"1797969299094\",\"lastDirtyTimestamp\":\"1797969295805\",\"actionType\":\"ADDED\"}]},{\"name\":\"SERVICE-CAR\",\"instance\":[{\"instanceId\":\"67d0f9b658d2:SERVICE-CAR:8089\",\"hostName\":\"172.20.0.7\",\"app\":\"SERVICE-CAR\",\"ipAddr\":\"172.20.0.7\",\"status\":\"UP\",\"overriddenStatus\":\"UNKNOWN\",\"port\":{\"$\":8089,\"@enabled\":\"true\"},\"securePort\":{\"$\":443,\"@enabled\":\"false\"},\"countryId\":1,\"dataCenterInfo\":{\"@class\":\"com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo\",\"name\":\"MyOwn\"},\"leaseInfo\":{\"renewalIntervalInSecs\":30,\"durationInSecs\":90,\"registrationTimestamp\":1797969309890,\"lastRenewalTimestamp\":1797969309890,\"evictionTimestamp\":0,\"serviceUpTimestamp\":1797969309288},\"metadata\":{\"management.port\":\"8089\"},\"homePageUrl\":\"http://172.20.0.7:8089/\",\"statusPageUrl\":\"http://172.20.0.7:8089/actuator/info\",\"healthCheckUrl\":\"http://172.20.0.7:8089/actuator/health\",\"vipAddress\":\"SERVICE-CAR\",\"secureVipAddress\":\"SERVICE-CAR\",\"isCoordinatingDiscoveryServer\":\"false\",\"lastUpdatedTimestamp\":\"1797969309891\",\"lastDirtyTimestamp\":\"1797969308935\",\"actionType\":\"ADDED\"}]},{\"name\":\"SERVICE-CLIENT\",\"instance\":[{\"instanceId\":\"ec063ff59c31:SERVICE-CLIENT:8088\",\"hostName\":\"172.20.0.8\",\"app\":\"SERVICE-CLIENT\",\"ipAddr\":\"172.20.0.8\",\"status\":\"UP\",\"overriddenStatus\":\"UNKNOWN\",\"port\":{\"$\":8088,\"@enabled\":\"true\"},\"securePort\":{\"$\":443,\"@enabled\":\"false\"},\"countryId\":1,\"dataCenterInfo\":{\"@class\":\"com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo\",\"name\":\"MyOwn\"},\"leaseInfo\":{\"renewalIntervalInSecs\":30,\"durationInSecs\":90,\"registrationTimestamp\":1797969315518,\"lastRenewalTimestamp\":1797969315518,\"evictionTimestamp\":0,\"serviceUpTimestamp\":1797969314973},\"metadata\":{\"management.port\":\"8088\"},\"homePageUrl\":\"http://172.20.0.8:8088/\",\"statusPageUrl\":\"http://172.20.0.8:8088/actuator/info\",\"healthCheckUrl\":\"http://172.20.0.8:8088/actuator/health\",\"vipAddress\":\"SERVICE-CLIENT\",\"secureVipAddress\":\"SERVICE-CLIENT\",\"isCoordinatingDiscoveryServer\":\"false\",\"lastUpdatedTimestamp\":\"1797969315518\",\"lastDirtyTimestamp\":\"1797969314828\",\"actionType\":\"ADDED\"}]}]}}"
+  },
+  {
+    "url": "http://localhost:8500/v1/status/leader",
+    "status": 200,
+    "body": "\"127.0.0.1:8300\"\n"
+  },
+  {
+    "url": "http://localhost:8081/",
+    "status": 200,
+    "body": "phpMyAdmin HTML page received"
+  }
+]

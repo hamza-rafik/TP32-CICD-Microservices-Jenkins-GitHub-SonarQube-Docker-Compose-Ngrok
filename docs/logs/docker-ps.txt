@@ -1,0 +1,8 @@
+NAMES                    IMAGE                     STATUS                    PORTS
+tp32-client-service-1    tp32-client-service       Up 20 minutes             0.0.0.0:8088->8088/tcp, [::]:8088->8088/tcp
+tp32-voiture-service-1   tp32-voiture-service      Up 20 minutes             0.0.0.0:8089->8089/tcp, [::]:8089->8089/tcp
+tp32-gateway-service-1   tp32-gateway-service      Up 20 minutes             0.0.0.0:8888->8888/tcp, [::]:8888->8888/tcp
+mysql-container1         mysql:8.0                 Up 20 minutes (healthy)   0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp
+eureka-server            tp32-eureka-server        Up 20 minutes             0.0.0.0:8761->8761/tcp, [::]:8761->8761/tcp
+consul-container         hashicorp/consul:1.15.4   Up 27 minutes             0.0.0.0:8500->8500/tcp, [::]:8500->8500/tcp
+phpmyadmin-container     phpmyadmin/phpmyadmin     Up 27 minutes             0.0.0.0:8081->80/tcp, [::]:8081->80/tcp

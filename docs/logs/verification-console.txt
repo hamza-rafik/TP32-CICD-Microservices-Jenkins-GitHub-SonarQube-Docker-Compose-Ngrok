@@ -1,0 +1,55 @@
+Démarré par l'utilisateur tp30-admin
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification
+[TP32-Verification] $ cmd /c call C:\Users\bee-n\AppData\Local\Temp\jenkins297923699910322667.bat
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>docker ps --filter label=com.docker.compose.project=tp32 --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}" 
+NAMES                    STATUS                    PORTS
+tp32-client-service-1    Up 19 minutes             0.0.0.0:8088->8088/tcp, [::]:8088->8088/tcp
+tp32-voiture-service-1   Up 19 minutes             0.0.0.0:8089->8089/tcp, [::]:8089->8089/tcp
+tp32-gateway-service-1   Up 19 minutes             0.0.0.0:8888->8888/tcp, [::]:8888->8888/tcp
+mysql-container1         Up 19 minutes (healthy)   0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp
+eureka-server            Up 19 minutes             0.0.0.0:8761->8761/tcp, [::]:8761->8761/tcp
+consul-container         Up 25 minutes             0.0.0.0:8500->8500/tcp, [::]:8500->8500/tcp
+phpmyadmin-container     Up 25 minutes             0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>if errorlevel 1 exit /b 1 
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>curl.exe --fail --silent --show-error --max-time 25 --include http://localhost:8088/actuator/health 
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Tue, 22 Dec 2026 19:57:09 GMT
+
+{"status":"UP"}
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>if errorlevel 1 exit /b 1 
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>echo.
+
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>curl.exe --fail --silent --show-error --max-time 25 --include http://localhost:8888/SERVICE-CLIENT/api/client 
+HTTP/1.1 200 OK
+transfer-encoding: chunked
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 19:57:09 GMT
+
+[{"id":1,"nom":"Amine SAFI","age":23.0},{"id":2,"nom":"Amal ALAOUI","age":22.0},{"id":3,"nom":"Samir RAMI","age":22.0}]
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>if errorlevel 1 exit /b 1 
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>echo.
+
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>curl.exe --fail --silent --show-error --max-time 25 --include http://localhost:8888/SERVICE-CAR/api/car 
+HTTP/1.1 200 OK
+transfer-encoding: chunked
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 19:57:10 GMT
+
+[]
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>if errorlevel 1 exit /b 1 
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>echo.
+
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP32-Verification>exit 0 
+Finished: SUCCESS
