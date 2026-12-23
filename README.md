@@ -7,3 +7,5 @@ Le pipeline Windows suit les étapes du TP : clonage, construction des quatre se
 Les Dockerfiles d'origine et le Compose initial sont conservés dans `docs/upstream/`. Les adaptations de configuration nécessaires au démarrage seront détaillées dans le compte rendu final. Les mots de passe et tokens sont stockés localement et dans Jenkins Credentials, hors du dépôt.
 
 Le QCM est réservé à l'étudiant : aucune réponse n'est fournie ou soumise.
+
+Validation du webhook : ce commit modifie le README conformément à l'étape 7.5 du TP.
